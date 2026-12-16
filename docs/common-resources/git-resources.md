@@ -13,7 +13,7 @@ Git Resources:
 - [How to Use Git and GitHub](https://www.youtube.com/watch?v=HkdAHXoRtos)
 - [Git Mastery Crash Course](https://www.youtube.com/watch?v=HMoZ5cYzU4I&t=9s)
 - [CS50s Git Lecture](https://www.youtube.com/watch?v=NcoBAfJ6l2Q)
-- [Git vs. GitHub](https://youtu.be/wpISo9TNjfU?si=r1tenq_nwuqIUTDc)
+- [Git vs. GitHub](https://youtu.be/wpISo9TNjfU)
 - [The official git textbook](https://git-scm.com/book/en/v2)
 - Git's documentation: use `git --help <command-name-you-need-help-with>` or if on UNIX you can also use `man git <command-name-you-need-help-with>`
 - [GitHub's documentation](https://docs.github.com/en)
