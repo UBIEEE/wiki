@@ -43,3 +43,5 @@
 *[DFS]: Depth-First Search
 *[NI]: National Instruments
 *[IDE]: Integrated Development Environment
+*[ROS]: Robot Operating System
+*[WSL]: Windows Subsystem for Linux

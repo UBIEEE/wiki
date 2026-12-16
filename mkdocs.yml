@@ -102,7 +102,7 @@ nav:
       - Code Structure & Organization: micromouse/software/code-organization.md
       - Maze Solving Algorithms: micromouse/software/maze-solving-algorithms.md
       - Robot Control & Navigation: micromouse/software/robot-control-and-navigation.md
-      - Offline Simulation: micromouse/software/offline-simulation.md
+      - Simulation: micromouse/software/simulation.md
       - Unit Testing: micromouse/software/unit-testing.md
   - BattleBots:
     - battlebots/index.md
