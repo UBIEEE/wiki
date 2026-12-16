@@ -63,7 +63,6 @@ See the [DFS Wikipedia Article](https://en.wikipedia.org/wiki/Depth-first_search
 
 ## Algorithm Simulation
 
-Our [MicroMouse Simulator](https://github.com/UBIEEE/MicroMouseSimulator) program lets you test the efficiency of different algorithms quickly on randomly generated mazes before you implement and test them on your actual robot. There are already a few popular algorithms implemented in the simulator. If you want to add your own algorithm, simply create a new class inherited from `Solver` and copy how the other solver classes are added. 
+Before you put your algorithm on your robot, test it in [mms](https://github.com/mackorone/mms), a simulator that lets you run your algorithm on different mazes and measure how efficient it is. See [Simulation](simulation.md#mms) for how to set it up.
 
-Alternatively, you could also check out [mms](https://github.com/mackorone/mms), another simulator made by a former UB IEEE club member.
-
+We also have an older Java-based [MicroMouse Simulator](https://github.com/UBIEEE/MicroMouseSimulator) that tests algorithms on randomly generated mazes. It already has a few popular algorithms implemented, which may be useful as a reference. To add your own algorithm, create a new class inherited from `Solver` and copy how the other solver classes are added.
