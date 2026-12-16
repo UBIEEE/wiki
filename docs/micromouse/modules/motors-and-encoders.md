@@ -67,7 +67,7 @@ Note that the RPM listed in a motor's description is usually its maximum free-sp
 
 ## Encoders
 
-Encoders are essential for precise control of your robot. In certain cases, they can be omitted in lieu of a super accurate IMU or an amazing vision system, but chances are you do not want to go down that road.
+Encoders are essential for precise control of your robot. In certain cases, they can be omitted in favor of a super accurate IMU or an amazing vision system, but chances are you do not want to go down that road.
 
 Encoders provide information about the velocity of your motors and distance traveled. Without them, it is very difficult to control your robot's speed and position accurately.
 
@@ -131,7 +131,7 @@ For hall effect encoders, channels A and B typically correspond to two hall sens
 ![Encoder Rotation Diagram](../../assets/micromouse/hall-effect-encoder-rotation-diagram-light-bg.png#only-light)
 ![Encoder Rotation Diagram](../../assets/micromouse/hall-effect-encoder-rotation-diagram-dark-bg.png#only-dark)
 
-On your MCU, you can use external interrupts to trigger when the channels change state. However, your encoders will likely be spinning very fast — potentially faster than your MCU can keep up with. Instead, (if your MCU supports it) consider using hardware timers to count the encoder pulses for you. Then your code just need to read the timer value whenever it needs encoder information. STM32s are awesome at this.
+On your MCU, you can use external interrupts to trigger when the channels change state. However, your encoders will likely be spinning very fast — potentially faster than your MCU can keep up with. Instead, (if your MCU supports it) consider using hardware timers to count the encoder pulses for you. Then your code just needs to read the timer value whenever it needs encoder information. STM32s are awesome at this.
 
 ## Good MicroMouse Motors and Encoders
 
@@ -157,7 +157,7 @@ For the motor, make sure you buy one with an "extended back shaft" — this is e
 
 For the encoder, you can find "regular" ones which stick out the flat side of the motor (see the image above), or "sideways" ones that go the other way. Choose whichever one better fits your robot.
 
-Some encoders come with JST connectors. These connectors can be handy; however, they are not meant for frequent plugging and unplugging because the pins bend very easily. If you want to aviod this headache, buy ones that you can solder wires to yourself.
+Some encoders come with JST connectors. These connectors can be handy; however, they are not meant for frequent plugging and unplugging because the pins bend very easily. If you want to avoid this headache, buy ones that you can solder wires to yourself.
 
 Links: 
 
@@ -182,7 +182,7 @@ To adjust the speed of a brushed DC motor, you must adjust the voltage supplied 
 
 Normally it is difficult to produce a variable voltage to control motors, so most applications use PWM (Pulse Width Modulation) to simulate a lower voltage by switching from high voltage to low voltage at a high frequency. Depending on the duty cycle of the PWM signal (percent time high during one cycle), the resulting average voltage will change.
 
-Almost all modern MCUs (Arduino, STM32, etc.) can output a PWM signal from at least a few of its pins. However, these pins cannot supply enough current to directly power a motor. H-Bridge motor controllers solve this problem by providing an easy way to use an alternate power source to power motors.  
+Almost all modern MCUs (Arduino, STM32, etc.) can output a PWM signal from at least a few of their pins. However, these pins cannot supply enough current to directly power a motor. H-Bridge motor controllers solve this problem by providing an easy way to use an alternate power source to power motors.  
 
 H-Bridge motor controllers typically come in one of two (sometimes both – you choose) control methods: IN/IN or PHASE/ENABLE (I’m using TI’s terminology here, might be described differently in other places). For IN/IN, the H-Bridge has two PWM inputs, one for forward speed and the other for reverse speed. PHASE/ENABLE on the other hand has two inputs: PHASE controls the direction of the output, and ENABLE controls whether it is on/off, which you can control using PWM to adjust the speed of the motor.
 

@@ -110,7 +110,7 @@ nav:
     - arcade-machine/index.md
   - Workshops:
     - workshops/index.md
-    - Git & Git Workshop: workshops/git-github.md
+    - Git & GitHub Workshop: workshops/git-github.md
     - Arduino Uno R4 Matrix Display Workshop: workshops/arduino-uno-r4-matrix-display.md
   - Common Resources: 
     - common-resources/index.md

@@ -18,7 +18,7 @@ The maze always consists of 16x16 cells. The MicroMouse starts in one of the cor
 
 Each cell of the maze is 18 cm square. Each wall of the maze is 1.2 cm wide and 5 cm tall. The sides of the maze walls are white, the tops of the walls are red, and the floor is black. The maze is made of wood, finished with non-gloss paint. Note that mazes are not always consistent – your MicroMouse must be able to handle slight differences in the wall and floor.
 
-Individual "runs" from the start to the goal are timed, and only your fastest run is counted. Normally MicroMouse robots will use their first run to methodically search the maze, gathering as much information as possible while it figures out how to reach the center. Then in subsequent runs, the MicroMouse will try to race to the center as fast as possible, often increasing its speed on each subsequent run until it crashes or time runs out.
+Individual "runs" from the start to the goal are timed, and only your fastest run is counted. Normally MicroMouse robots will use their first run to methodically search the maze, gathering as much information as possible while they figure out how to reach the center. Then in subsequent runs, the MicroMouse will try to race to the center as fast as possible, often increasing its speed on each subsequent run until it crashes or time runs out.
 
 As far as robot rules go, nothing should be surprising. Your robot must be self-contained (no remote controls), cannot dislodge parts, cannot jump over maze walls, and cannot damage the maze in any way. Your robot cannot be greater than 25 cm in length or width at any time. There is no height constraint. 
 
@@ -34,7 +34,7 @@ At IEEE student competitions, each MicroMouse is allowed 10 minutes in the maze 
 
 The fastest run time without being touched will be the official score.
 
-If a robot does not reach the center, it is judged based on 1) how close it came to the goal without being touched and 2) Evidence that the mouse knows where it is relative to the goal.
+If a robot does not reach the center, it is judged based on 1) how close it came to the goal without being touched and 2) evidence that the mouse knows where it is relative to the goal.
 
 ## APEC Competition Rules
 
