@@ -32,7 +32,7 @@ Your MicroMouse proposal should include:
 - A Software Plan
     - Detailed explanation of how your software will work. This should include the programming language(s) you will be using, any libraries, what IDE(s) you will be working with, your approach for testing your software, and how you will be using the inputs from your hardware to complete your task.
 - A list of team members and their responsibilities.
-    - Each team member should include a one paragraph description of their responsibilities on the MicroMouse team.
+    - Each team member should include a one-paragraph description of their responsibilities on the MicroMouse team.
 - A timeline for your project with milestones.
     - A list of important dates and what you plan to accomplish by each date.
 

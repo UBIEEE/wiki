@@ -16,7 +16,7 @@ Lithium batteries come in two flavors: Lithium-Ion (Li-Ion) and Lithium Polymer 
 
 Lithium-Ion batteries use a liquid electrolyte and are usually rectangular or circular in shape. Li-Ion batteries have a high energy density and have long life spans.
 
-Lithium Polymer batteries use solid or gel-like polymer electrolyte, which allows them to be made in all different shapes and sizes. LiPo batteries have a lower energy density than Li-Ion batteries but often have faster discharge rates.
+Lithium Polymer batteries use a solid or gel-like polymer electrolyte, which allows them to be made in all different shapes and sizes. LiPo batteries have a lower energy density than Li-Ion batteries but often have faster discharge rates.
 
 Most MicroMouse robots use LiPo batteries.
 
@@ -55,7 +55,7 @@ Most rechargeable AA, AAA, 9V, etc. batteries will be Nickel-metal hydride (NiMH
 
 Unless you are using a battery pack with a built-in regulator, you must add a system of your own.
 
-You may wonder: why not just power components directly from the battery? This could be problematic because the output voltage from your battery will not be consistent. Some components (i.e. your MicroController) require a stable voltage to work properly, so random spikes in battery voltage could cause your robot to stop working.
+You may wonder: why not just power components directly from the battery? This could be problematic because the output voltage from your battery will not be consistent. Some components (e.g. your microcontroller) require a stable voltage to work properly, so random spikes in battery voltage could cause your robot to stop working.
 
 Regulating the battery voltage solves this issue by dropping or raising it to a consistent level. For example, a MicroMouse using a nominal 7 V battery might regulate its voltage down to 5 V to power its 5 V Arduino and sensors. Sometimes a MicroMouse will need multiple regulators if it is using components with different operating voltages.
 
@@ -80,7 +80,7 @@ There are only really two reasons to justify using an LDO on a MicroMouse:
 1. Space is _extremely_ limited
 2. You plan on drawing very little current, so the power loss is negligible
 
-We do not recommend using a LDO for your main voltage regulator. However, an LDO would be acceptable in situations where you need to drop the voltage a little bit to power a single sensor or something.
+We do not recommend using an LDO for your main voltage regulator. However, an LDO would be acceptable in situations where you need to drop the voltage a little bit to power a single sensor or something.
 
 For your main voltage regulator, consider using a switching regulator instead of an LDO.
 

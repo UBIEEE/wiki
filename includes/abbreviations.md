@@ -33,7 +33,7 @@
 *[LDO]: Low Dropout Regulator
 *[BOM]: Bill of Materials
 *[IEEE]: Institute of Electrical and Electronics Engineers
-*[UB]: University of Buffalo
+*[UB]: University at Buffalo
 *[SA]: Student Association
 *[GPIO]: General-Purpose Input/Output
 *[FFI]: Foreign Function Interface
@@ -43,4 +43,3 @@
 *[DFS]: Depth-First Search
 *[NI]: National Instruments
 *[IDE]: Integrated Development Environment
-

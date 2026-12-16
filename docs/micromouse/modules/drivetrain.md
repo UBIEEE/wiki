@@ -19,7 +19,7 @@ Many MicroMouse robots use D-shafts and a specialized wheel to fit it snugly. Th
 !!! tip
     Normal round shafts can be turned into D-shafts with a metal file and some determination!
 
-It will be challenging to find COTS wheels that will work perfectly with a D-shaft. Instead, we recommend 3D printing wheels instead and buying tires separately. There are many RC car tires on Amazon that will work.
+It will be challenging to find COTS wheels that will work perfectly with a D-shaft. Instead, we recommend 3D printing wheels and buying tires separately. There are many RC car tires on Amazon that will work.
 
 ### Using Bolts as Axles
 
@@ -37,7 +37,7 @@ If you plan to use gears in your drivetrain, we recommend buying Acetal gears fr
 ![MicroMouse CAD top view](../../assets/micromouse/ub-micromouse-cad-top-view.png){ width=212 }
 ![MicroMouse side view](../../assets/micromouse/ub-micromouse-side.jpeg){ width=300 }
 
-The MicroMouse seen above uses gearmotor with a D-shafts to drive the front right and back left wheels. The center gears, front left wheel, and back right wheel use nylon M3 bolts as axles with M3 nylock nuts to secure them to the bearings. Gears are Acetal gears purchased from McMaster-Carr, and the wheels are 3D printed.
+The MicroMouse seen above uses gearmotors with D-shafts to drive the front right and back left wheels. The center gears, front left wheel, and back right wheel use nylon M3 bolts as axles with M3 nylock nuts to secure them to the bearings. Gears are Acetal gears purchased from McMaster-Carr, and the wheels are 3D printed.
 
 This motor configuration is very uncommon. Normally, motors are placed back to back. However, this configuration allows for a smaller robot width to allow for diagonal driving.
 

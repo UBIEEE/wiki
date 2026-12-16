@@ -27,7 +27,7 @@ Wikipedia does a good job of explaining PID controllers and how they work:
 
     Your motor's current position is $0$ degrees. This is your process variable (PV). 
 
-    Your error $e(t) = \text{SP} – \text{PV} = 60$ degrees. 
+    Your error $e(t) = \text{SP} - \text{PV} = 60$ degrees. 
 
     Feeding this error into a simple Proportional (P) controller with $K_p = 0.01$ will give you a motor output of $60 \times 0.01 = 0.6$. 
 

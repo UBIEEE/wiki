@@ -15,14 +15,14 @@ Most MicroMouse robots use the FloodFill search algorithm during their search ru
 
 1. Use FloodFill to search back to the start. After returning to the start, your robot will have revealed a large portion of the maze, and more likely than not, has revealed the shortest path to the goal. If you want to be absolutely sure that your robot has revealed the shortest path, you can run FloodFill again from the start to the goal (or from the cell directly outside the start cell to the goal, if you need to save a run).
 2. Use BFS to search for the shortest path back to the start. BFS is guaranteed to find the shortest path, however it is not a very efficient algorithm because it involves lots of backtracking. Since your robot has already revealed parts of the maze on the way to the goal, you may be able to optimize BFS slightly to make it faster.
-3. Use DFS or similar algorithm to explore the entire maze. Once your robot has discovered every route to the goal, it can then compute the path to take during speed runs using factors other than distance. Robots that can drive diagonally or ones that can speed up very fast during straightaways may be able to choose faster paths this way. 
+3. Use DFS or a similar algorithm to explore the entire maze. Once your robot has discovered every route to the goal, it can then compute the path to take during speed runs using factors other than distance. Robots that can drive diagonally or ones that can speed up very fast during straightaways may be able to choose faster paths this way. 
 
 ## FloodFill
 
 FloodFill is a simple search algorithm used to find the shortest path to the goal in a maze. Given a grid of cells, FloodFill will output a grid of values which represent how far away each cell is from the goal.
 Navigating using FloodFill is simple: run the FloodFill algorithm with your current knowledge of the maze, and then drive your robot in the direction of the smallest value in the grid.
 
-Below is some pseudocode for Floodfill:
+Below is some pseudocode for FloodFill:
 
 ```
 FloodFill(endpoints) 
