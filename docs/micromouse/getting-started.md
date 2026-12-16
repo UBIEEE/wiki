@@ -47,7 +47,7 @@ The first thing to think about is how big your MicroMouse should be. Size will i
 
 Each cell of the maze is 18 cm square. Each wall of the maze is 1.2 cm wide, so there is 16.8 cm of free space in between the walls. Your MicroMouse should give at least a few centimeters of clearance on each side. 
 
-If you plan for your MicroMouse to drive diagonally between cells, it will need a width smaller than 11.8 cm. You should give a healthy amount of clearance too, since driving diagonally is much more dangerous than driving normally. The constraints for diagonal-capable robots are very difficult to work with. Don’t feel like you need to go diagonally – there are plenty of speedy MicroMouse robots that win competitions without being able to do so.
+If you plan for your MicroMouse to drive diagonally between cells, it will need a width smaller than 11 cm, which is the diagonal gap between wall posts. You should give a healthy amount of clearance too, since driving diagonally is much more dangerous than driving normally. The constraints for diagonal-capable robots are very difficult to work with. Don’t feel like you need to go diagonally – there are plenty of speedy MicroMouse robots that win competitions without being able to do so.
 
 The cells are 5 cm tall, but there is no height limit for your robot.
 

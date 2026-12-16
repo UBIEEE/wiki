@@ -22,27 +22,29 @@ Individual "runs" from the start to the goal are timed, and only your fastest ru
 
 As far as robot rules go, nothing should be surprising. Your robot must be self-contained (no remote controls), cannot dislodge parts, cannot jump over maze walls, and cannot damage the maze in any way. Your robot cannot be greater than 25 cm in length or width at any time. There is no height constraint. 
 
-You may not re-program your robot after the maze has been revealed or feed it any information about the maze. You are allowed to press buttons/change the position of switches (e.g. to select algorithms), replace batteries between runs, adjust sensors, change speed settings, and make repairs.
+You may not re-program your robot after the maze has been revealed or feed it any information about the maze. At IEEE and AAMC competitions, you are allowed to press buttons/change the position of switches (e.g. to select algorithms), replace batteries between runs, adjust sensors, change speed settings, and make repairs, as long as you do not change the weight of your robot. APEC is stricter about this (see [APEC Competition Rules](#apec-competition-rules)).
 
 ## IEEE Student Competition Rules
 
 Most IEEE student competitions follow the same rules, but we recommend you thoroughly review the rules for whatever competition you are attending in case they decide to change anything.
 
-Notably, teams must consist of at most 5 students. Teams of 4 and 5 can have up to 2 graduate students, and teams of 2 and 3 can only have one. Single graduate student teams are not allowed. Teams must make a presentation describing how every member made a significant contribution to the team's robot. 
+Notably, every team member must be an IEEE student member, and teams must consist of at most 5 students. Teams of 4 and 5 can have up to 2 graduate students, and teams of 2 and 3 can only have one. Single graduate student teams are not allowed. Teams may be asked to give a brief presentation (5 minutes max) about their robot's design before the competition, and should be able to show that every member made a significant contribution. 
 
-At IEEE student competitions, each MicroMouse is allowed 10 minutes in the maze to complete as many runs as desired.
+At IEEE student competitions, each MicroMouse is allowed 10 minutes in the maze to complete as many runs as desired. The clock keeps running between runs.
 
-The fastest run time without being touched will be the official score.
+The fastest run time will be the official score. If you touch your robot during a run, that run is aborted. Placing your robot back in the maze for another run adds a one-time penalty of 30 seconds to its next run time.
 
-If a robot does not reach the center, it is judged based on 1) how close it came to the goal without being touched and 2) evidence that the mouse knows where it is relative to the goal.
+Robots that do not reach the center are ranked below all robots that do, based on the maximum number of cells they traveled consecutively without being touched.
 
 ## APEC Competition Rules
 
-At the APEC MicroMouse competition, each MicroMouse is allowed 7 minutes in the maze, and may only make 5 runs.
+At the APEC MicroMouse competition, each MicroMouse is allowed 7 minutes in the maze, and may only make 5 runs. Note that the 2009 rules PDF linked above says 7 runs, but the [APEC MicroMouse page](https://apec-conf.org/attendees/special-events-social-activities/micromouse/) now says 5.
 
-APEC applies a "search penalty" to your final score, which is 1/30 of your search time (length of your first run from the start to the goal). This incentivizes robots to use a fast search algorithm.
+APEC applies a "search penalty" to the score of each run, which is 1/30 of your "maze time": the total time from when your mouse is first activated until that run starts. This includes your search run, the trip back to the start, and any time spent between runs, so it incentivizes robots to search quickly and start their speed runs early.
 
-There is also a "touch penalty" of 2 seconds that will be added to your score if your mouse crashed or needed to be manually restarted prior to your run.
+There is also a "touch penalty" of 2 seconds that will be added to the score of every run made after your mouse has been touched (e.g. because it crashed or was manually carried back to the start).
 
-The final score is the time of the fastest run, plus the search penalty and touch penalty if touched.
+The score of each run is its run time, plus the search penalty, plus the touch penalty if touched. Your final score is the best (lowest) score out of all your runs, which is not necessarily your fastest run.
+
+According to the 2009 rules, you may not use speed or strategy controls between runs unless you erase your robot's memory of the maze. The same goes for replacing parts (including batteries) or making significant adjustments. Slight adjustments, such as to sensors, may be allowed by the judges.
 

@@ -26,7 +26,7 @@ Without going into the specifics of how they work, here's a brief description of
 2. Brushless Motors (BLDC)
     - Expensive
     - Require a specialized controller (ESC) to control them
-    - Typically include an internal encoder that can be used to determine their position and speed
+    - Most small ones do not include an encoder. Some have built-in hall effect sensors, but these are mainly meant for the motor controller and are not very precise
 
 For MicroMouse, we recommend using brushed DC motors — you really do not need the extra complexity of brushless motors. For the most part, this wiki will focus on brushed DC motors. If you choose to use a BLDC motor, I assume you know what you are doing.
 
@@ -89,32 +89,33 @@ Hall effect encoders are usually smaller than optical encoders, making them a go
 
 ### Encoder Precision
 
-Typically, the greatest number of radial poles that you can find on a magnet small enough for MicroMouse is 6. Optical encoder disks may have double that number of slits.
-A good way to gauge encoder precision is by calculating the distance that the robot travels per encoder pulse.
+Typically, the greatest number of radial poles that you can find on a magnet small enough for MicroMouse is 6 (3 north/south pairs), which produces 3 pulses per revolution on each of the encoder's two channels. Your MCU can count both the rising and falling edges of both channels, giving 4 counts per pulse, or 12 counts per revolution (CPR). Optical encoder disks may be more precise, depending on their number of slits.
+
+A good way to gauge encoder precision is by calculating the distance that the robot travels per encoder count.
 
 \[
-\text{distance per pulse} = \frac{1}{\text{pulses per revolution}} \times \text{wheel diameter} \times \pi
+\text{distance per count} = \frac{1}{\text{counts per revolution}} \times \text{wheel diameter} \times \pi
 \]
 
 ??? example "Example"
-    $ \text{encoder pulses per revolution} = 6$
+    $ \text{encoder counts per revolution} = 12$
 
     $ \text{wheel diameter} = 5 \text{ cm}$
 
-    $ \text{distance per pulse} = \frac{1}{6} \times 5 \times \pi = 2.62 \text{ cm}$
+    $ \text{distance per count} = \frac{1}{12} \times 5 \times \pi = 1.31 \text{ cm}$
 
-Remember that MicroMouse robots are very small — the size of a maze cell is only 18 cm. Using an encoder attached directly to your robot's wheels with only 6 pulses per revolution will not provide enough precision for most robots, especially if the robot is using large wheels. To improve the precision, consider gearing your drivetrain in such a way that your robot's wheels rotate slower than your encoders. These [gearmotors](#gearmotor-w-extended-back-shaft-and-hall-effect-encoder) described later make this easy.
+Remember that MicroMouse robots are very small — the size of a maze cell is only 18 cm. Using an encoder attached directly to your robot's wheels with only 12 counts per revolution will not provide enough precision for most robots, especially if the robot is using large wheels. To improve the precision, consider gearing your drivetrain in such a way that your robot's wheels rotate slower than your encoders. These [gearmotors](#gearmotor-w-extended-back-shaft-and-hall-effect-encoder) described later make this easy.
 
 ??? example "Revised Example with Gear Ratio"
     $ \text{wheel diameter} = 5 \text{ cm}$
 
     $ \text{gear ratio} = 40:1$
 
-    $ \text{encoder pulses per revolution} = 6 \times 40 = 240$
+    $ \text{encoder counts per wheel revolution} = 12 \times 40 = 480$
 
-    $ \text{distance per pulse} = \frac{1}{240} \times 5 \times \pi = 0.07 \text{ cm}$
+    $ \text{distance per count} = \frac{1}{480} \times 5 \times \pi = 0.03 \text{ cm}$
 
-    Compared to the previous example, this drivetrain is considerably more precise with a distance per pulse less than 1 mm. Excellent.
+    Compared to the previous example, this drivetrain is considerably more precise with a distance per count less than 1 mm. Excellent.
 
     ![Mr. Burns gif](../../assets/micromouse/mr-burns-excellent.gif){ width=100 }
 
@@ -130,6 +131,8 @@ For hall effect encoders, channels A and B typically correspond to two hall sens
 
 ![Encoder Rotation Diagram](../../assets/micromouse/hall-effect-encoder-rotation-diagram-light-bg.png#only-light)
 ![Encoder Rotation Diagram](../../assets/micromouse/hall-effect-encoder-rotation-diagram-dark-bg.png#only-dark)
+
+Which direction makes channel A lead depends on your encoder's sensor placement and wiring, so do not rely on the diagram for this. Instead, spin your wheel forward by hand and check whether your count goes up or down. If it is backwards, swap the two channels or negate the count in your code.
 
 On your MCU, you can use external interrupts to trigger when the channels change state. However, your encoders will likely be spinning very fast — potentially faster than your MCU can keep up with. Instead, (if your MCU supports it) consider using hardware timers to count the encoder pulses for you. Then your code just needs to read the timer value whenever it needs encoder information. STM32s are awesome at this.
 
