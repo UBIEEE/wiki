@@ -9,7 +9,7 @@ There exist many different maze solving strategies used by MicroMouse robots, bu
 !!! note
     Do not concern yourself with optimizing your algorithm until your MicroMouse can reliably navigate the maze. Simple algorithms will go a long way. We recommend that everybody implements FloodFill first. 
 
-At most competitions, the time of your robot's initial "search run" does not matter because only the fastest run will count. However, some competitions (notably APEC) incorporate a "search penalty" to your final score, rewarding robots that have fast initial runs. For this reason, it is usually a good idea to search efficiently on your first run to the goal. Then once your robot reaches the goal, it can take as much time as it needs to return back to the start. 
+At most competitions, the time of your robot's initial "search run" does not matter because only the fastest run will count. However, some competitions (notably APEC) incorporate a "search penalty" to your final score, rewarding robots that search quickly. For this reason, it is usually a good idea to search efficiently on your first run to the goal. Once your robot reaches the goal, the trip back to the start does not count as a run, so your robot can use it to explore more of the maze. Keep in mind that this time still counts toward your total time limit, and at APEC it also adds to the search penalty of every later run. 
 
 Most MicroMouse robots use the FloodFill search algorithm during their search run because of its efficiency and its simplicity. However, FloodFill search will not guarantee that your robot reveals the shortest path (distance) to the goal on its first run. Therefore, your robot must use its "travel back to the start time" to search more of the maze. There are many options for how to do this: 
 
@@ -30,7 +30,10 @@ FloodFill(endpoints)
   V.fill(MAX_CELL_VALUE) 
 
   Q = new Queue<Cell> 
-  Q.add(endpoints) 
+  Foreach (cell in endpoints) 
+    V[cell.x][cell.y] = 0 
+    Q.push(cell) 
+  End 
    
   While (Q is not empty)
     cell = Q.pop() 

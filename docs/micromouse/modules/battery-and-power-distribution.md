@@ -27,7 +27,7 @@ Most MicroMouse robots use LiPo batteries.
     - Terminals shorted
     - Charged too fast/incorrectly
 
-    Lithium battery fires are self-contained, meaning that they do not require any external fuel to continue burning. This means that Lithium battery fires are extremely difficult to put out. A normal everyday fire extinguisher will not suffice, only a class D fire extinguisher will do the job. Lithium battery fires also produce toxic fumes.
+    Lithium battery fires are self-contained, meaning that they do not require any external fuel to continue burning. This means that Lithium battery fires are extremely difficult to put out. A normal everyday fire extinguisher may knock down the flames, but the battery can reignite because its cells stay hot. Firefighters usually control these fires by cooling the battery with lots of water. Lithium battery fires also produce toxic fumes.
 
     There are usually warning signs before a lithium battery catches fire. Some include swelling/bulging, leaking, making noises, or smelling weird (a "sweet" smell, or burning).
 
@@ -90,5 +90,4 @@ Switching regulators are complex systems consisting of many components. These ty
 
 Designing a switching regulator circuit can be challenging; however, there are pre-designed boards available to buy that work well. Search for "buck converter" (for step-down regulators) or "boost converter" (for step-up regulators) to find options.
 
-If you plan to design your own switching regulator (i.e. for a custom PCB MicroMouse), consider checking out [TI’s WEBENCH Power Designer](https://webench.ti.com/power-designer/switching-regulator?powerSupply=0) to generate an example circuit tuned specifically for your requirements. 
-
+If you plan to design your own switching regulator (i.e. for a custom PCB MicroMouse), consider checking out [TI’s WEBENCH Power Designer](https://webench.ti.com/power-designer/switching-regulator?powerSupply=0) to generate an example circuit tuned specifically for your requirements.

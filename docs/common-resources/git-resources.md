@@ -4,7 +4,7 @@ This is a list of resources that are helpful to teach yourself git. Many of thes
 
 !!! note "Git && GitHub Workshop"
 
-    The workshop slides are great to review if you have attended the workshop, but you probably will not find them helpful if you never attended in person. If you have not attended the workshop, skip the those slides. 
+    The workshop slides are great to review if you have attended the workshop, but you probably will not find them helpful if you never attended in person. If you have not attended the workshop, skip those slides. 
 
 Git Resources:
 
