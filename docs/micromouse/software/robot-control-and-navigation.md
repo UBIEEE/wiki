@@ -66,7 +66,7 @@ Tuning PID controllers is the process of adjusting the P, I, and D values to get
 
 Here are a few resources that may be helpful:
 
-- [Peter Harrison - "Wall and Line Tracking for MicroMouse and Linefollowers" Presentation](https://youtu.be/22l6MrAwN-o?si=5YQR3eSrgfoJ3-JN)
+- [Peter Harrison - "Wall and Line Tracking for MicroMouse and Linefollowers" Presentation](https://youtu.be/22l6MrAwN-o)
 - [Green - Calibration Strategy Tutorial](http://micromouseusa.com/?p=828)
 
 ## Navigation Styles
@@ -92,5 +92,4 @@ A few things to do:
 
 Check out this awesome presentation by Derek Hall about driving diagonally:
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Wh2HoS5W6Tc?si=BvnhB2J2pBntfu1I" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Wh2HoS5W6Tc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

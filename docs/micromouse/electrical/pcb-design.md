@@ -9,5 +9,5 @@ title: MicroMouse PCB Design Tips
     - [Playlist](https://www.youtube.com/playlist?list=PLXSyc11qLa1b9VA7nw8-DiLRXVhZ2iUN2) - Playlist of all his PCB videos
     - [Traces 101](https://www.youtube.com/watch?v=xEVntmYLARw)
     - [Vias 101](https://www.youtube.com/watch?v=WPT96w3eLAM)
-    - [Design Rules 101](https://youtu.be/zeH3WbMWvdg?si=CZU59t4754VNdBjg)
+    - [Design Rules 101](https://youtu.be/zeH3WbMWvdg)
     - [Silkscreen & Solder Mask 101](https://www.youtube.com/watch?v=f1jH4roZfgE)
