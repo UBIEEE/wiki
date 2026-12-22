@@ -15,9 +15,6 @@ We recommend two simulators. They solve different problems, and most teams will 
 | __Your code asks__ | "Is there a wall in front of me?" | "What does my front left IR sensor read?" |
 | __Your code commands__ | "Move forward one cell" | "Drive at 0.3 m/s while turning at 2 rad/s" |
 | __Movement__ | Always perfect | Continuous, with collisions and optional hardware errors |
-| __Languages__ | Any | Any with ROS 2 support (usually C++ or Python) |
-| __Runs on__ | Windows, macOS, Linux | macOS, Linux (use WSL on Windows) |
-| __Setup__ | Download and run | Install ROS 2, then build from source |
 
 ## mms
 
