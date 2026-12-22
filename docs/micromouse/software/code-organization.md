@@ -4,15 +4,166 @@ title: MicroMouse Code Structure & Organization
 
 # Code Structure & Organization
 
-Programming a MicroMouse is no easy task. It is essential that you stay organized and start coding your MicroMouse the right way before you run into problems. 
+Programming a MicroMouse is no easy task. Your code will grow to include motor control, sensor processing, position tracking, and maze solving, and writing it all in one file is not going to work well for long. It is much easier to start out organized than to reorganize later, so plan your project's structure before you write too much code.
 
-Code organization is important. Writing all your code in one file is not going to work well in the long term. Splitting your program into different subsystems is essential for you and others to follow and understand what your code is doing. In an OO language like C++, each subsystem should be its own class: "Drive", "Vision", "Navigation", etc. In non-OO languages like C, simply put these subsystem implementations into their own files. 
+Our [example firmware project](https://github.com/UBIEEE/MicroMouseSimulatedFirmwareExample) uses the structure described on this page. It is written in C++ for an STM32, and it can also be built for your computer to run in our [simulator](simulation.md#micromouse-ros-2-simulator). Feel free to use it as a starting point for your own robot.
 
-You will undoubtedly need to write drivers for your specific hardware components on your robot. The code for these should be abstracted away into their own classes/files and should not be placed within your subsystem code. This will make your code easier to follow and save you from having to refactor an entire subsystem if you decide to switch sensor types in the future. It will also make it easier to create multiple hardware implementations – good for desktop simulation or for running your code on a different robot. 
+## Separate Your Logic From Your Hardware
 
-Depending on your MCU, your project structure may vary. For many MCUs (Arduinos), we recommend using [PlatformIO](https://platformio.org/) to simplify your build system and give your project some organization. PlatformIO also provides a simple way to write [Unit Tests](unit-testing.md). Do not plan on writing your entire MicroMouse code in the Arduino IDE – it was not made for doing this. 
+The most important rule is to keep the code that decides what your robot does separate from the code that controls its hardware. The example project is split into layers, where each layer only uses the one below it:
 
-For STM32, you should use the STM32 CubeIDE or CubeMX to set up your project.
+| Layer | What it does | Example |
+| --- | --- | --- |
+| Robot | Decides what to do next | Start solving the maze when a button is pressed |
+| Subsystems | Implement your robot's abilities | `DriveSetMotorVelocities()` drives each wheel at a given speed |
+| Hardware functions | A small set of functions for each hardware component | `MotorsSetPercentOutputs()`, `IRSensorsGetReading()` |
+| Platform | Implements the hardware functions | STM32 HAL calls, or messages to the simulator |
 
-If you would like to get more advanced and design your own build system, consider using CMake to build your MicroMouse code. See the [firmware for our PCB mouse](https://github.com/petelilley/micromouse/tree/main/firmware) for inspiration.
+Only the platform layer knows what hardware you are using. This has a few big benefits:
 
+- __Switching hardware is easy.__ If you replace your motor driver or wall sensors, you only need to rewrite a few functions in the platform layer, not your whole drive subsystem.
+- __You can run your code without your robot.__ The example project has a second platform that implements the hardware functions using the simulator, so all of your robot's logic can be tested on your computer.
+- __You can unit test your logic.__ Code that does not use the hardware can be tested on your computer with [unit tests](unit-testing.md).
+- __You can reuse your code on your next robot__, even if it uses a different MCU.
+
+## Project Layout
+
+This is how the example project's `firmware` folder is laid out:
+
+```text
+firmware/
+├── CMakeLists.txt              Build file for the whole project
+├── CMakePresets.json           Build settings for each target (robot and desktop)
+├── include/MicroMouse/         Header files for your robot's logic
+│   ├── Robot.h                 RobotInit(), RobotProcess(), RobotShutdown()
+│   ├── RobotConstants.hpp      Your robot's dimensions
+│   ├── Hardware/               Declarations of the hardware functions
+│   │   ├── Motors.hpp
+│   │   ├── IRSensors.hpp
+│   │   └── ...
+│   └── Subsystems/
+│       └── Drive.hpp
+├── lib/                        Source files for your robot's logic
+│   ├── Robot.cpp
+│   ├── Hardware/               Placeholder hardware functions that do nothing
+│   └── Subsystems/
+│       └── Drive.cpp
+├── platform/
+│   ├── robot/                  STM32 project (generated by STM32CubeMX)
+│   │   ├── micromouse.ioc      STM32CubeMX project file
+│   │   └── Core/Src/
+│   │       ├── main.c          Calls RobotProcess() every 10 ms
+│   │       └── Hardware/       Hardware functions using the STM32 HAL
+│   └── desktop/                Desktop program for the simulator
+│       ├── simulator.yaml      Your robot's configuration for the simulator
+│       └── src/
+│           ├── main.cpp        Calls RobotProcess() every 10 ms
+│           └── Hardware/       Hardware functions using the simulator
+└── tests/                      Unit tests for your robot's logic
+```
+
+Everything in `include/` and `lib/` is built for both targets, so it must never use the STM32 HAL or ROS 2 directly. Everything in `platform/` is only built for its own target.
+
+## Subsystems
+
+Split your robot's logic into subsystems, each in its own files, that handle one part of your robot. For example:
+
+- __Drive__: controls the speed of each wheel using the encoders (see [PID Control](robot-control-and-navigation.md#pid-control)).
+- __Odometry__: tracks the robot's position and heading using the encoders and IMU.
+- __Vision__: reads the IR sensors and decides which walls are around the robot.
+- __Maze__: stores the walls found so far and runs your [maze solving algorithm](maze-solving-algorithms.md).
+- __Motion__: performs moves such as "forward one cell" or "turn left" using the other subsystems.
+
+In the example project, each subsystem has `Init()`, `Process()`, and `Shutdown()` functions, which are called by `RobotInit()`, `RobotProcess()`, and `RobotShutdown()`.
+
+In C++, each subsystem can be its own class.
+
+## The Main Loop
+
+Each platform calls `RobotProcess()` every 10 ms. Running your logic at a fixed rate is important, since your PID controllers and odometry assume a constant time between updates.
+
+`RobotProcess()` must always finish quickly, so __never wait inside it__. Do not call any delay/sleep functions, and do not write loops that wait for something to happen, such as for a wall to appear. If you do, your motors will not be updated and your robot will lose control.
+
+Instead, use a __state machine__: keep track of what the robot is doing in a variable, and each time `RobotProcess()` is called, decide whether to move on to the next state. Here is a simplified version of the example project's `Robot.cpp`, which drives forward when a button is pressed and stops at a wall:
+
+```cpp
+enum class State { Idle, Driving };
+
+static State m_state = State::Idle;
+
+void RobotProcess() {
+  switch (m_state) {
+  case State::Idle:
+    if (hardware::ButtonsIsPressed(Button::A)) {
+      DriveSetMotorVelocities(300.f, 300.f); // mm/s
+      m_state = State::Driving;
+    }
+    break;
+  case State::Driving:
+    if (IsWallInFront()) { // Checks the front IR sensors
+      DriveSetMotorVelocities(0.f, 0.f);
+      m_state = State::Idle;
+    }
+    break;
+  }
+
+  DriveProcess();
+}
+```
+
+Hardware that needs faster or more precise timing should not depend on the main loop. For example, count your encoder ticks with a hardware timer or interrupts, not by checking the pins in `RobotProcess()`.
+
+## Hardware Functions
+
+Each hardware component has a header in `include/MicroMouse/Hardware/` that declares its functions. For example, `IRSensors.hpp` might look like this:
+
+```cpp
+namespace hardware {
+
+enum class IRSensor { FrontLeft, SideLeft, SideRight, FrontRight };
+
+void IRSensorsInit();
+void IRSensorsShutdown();
+
+void IRSensorsSetEmitterOn(IRSensor sensor, bool on);
+
+// The reflected IR intensity, from 0 (nothing seen) to 1 (saturated).
+float IRSensorsGetReading(IRSensor sensor);
+
+} // namespace hardware
+```
+
+Hardware functions should use the same units on every platform, no matter what the hardware does underneath. For example, `MotorsGetEncoderVelocities()` returns the wheel speeds in mm/s rather than raw encoder ticks, so your drive subsystem does not need to know your encoder's resolution.
+
+Each platform defines these functions in its own `Hardware/` folder. The versions in `lib/Hardware/` do nothing and are marked `__attribute__((weak))`, which tells the linker to use them only if the platform does not define the function. This lets the unit tests build without any hardware, and lets you add a new hardware function without breaking a target you have not updated yet.
+
+## Build System
+
+### STM32
+
+Use [STM32CubeMX](https://www.st.com/en/development-tools/stm32cubemx.html) (also built into STM32CubeIDE) to set up your MCU's pins, clocks, and peripherals. It generates the initialization code and the STM32 HAL for you. Keep the `.ioc` file in your repository so that you can change your setup and generate the code again later.
+
+When CubeMX regenerates code, it keeps anything between matching `/* USER CODE BEGIN ... */` and `/* USER CODE END ... */` comments and replaces everything else. Put as little code as possible in the generated files. The example project's `main.c` only calls `RobotInit()` and `RobotProcess()` from inside these comments, and everything else is in its own files.
+
+STM32CubeIDE is a fine place to start, but we recommend generating a CMake project instead (set the Toolchain/IDE in CubeMX's Project Manager to CMake). A CMake project can be built from the command line, edited in any editor such as VS Code, and given a second desktop target like the example project's.
+
+The example project uses [CMake presets](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html) to choose a target:
+
+```sh
+cmake --preset robot      # or: cmake --preset desktop
+cmake --build --preset robot
+```
+
+The project's [README](https://github.com/UBIEEE/MicroMouseSimulatedFirmwareExample#readme) explains how to build it, run the unit tests, and flash your robot.
+
+### Other MCUs
+
+The Raspberry Pi Pico SDK and ESP-IDF both use CMake too, so you can follow the same structure as the example project. Replace the `platform/robot/` folder with a project for your MCU.
+
+For Arduinos, we recommend using [PlatformIO](https://platformio.org/). It manages your libraries and build settings, and its `native` platform can build and run your [unit tests](unit-testing.md) on your computer. Do not plan on writing your entire MicroMouse code in the Arduino IDE, since it was not made for projects this large.
+
+## Version Control
+
+Use Git from the very first day, and commit often. If a change breaks your robot the night before a competition, you will be able to see exactly what changed and go back to a version that worked. See our [Git & GitHub Workshop](../../workshops/git-github.md) and [Git resources](../../common-resources/git-resources.md) to get started.
+
+Add your build folders (such as `build_robot/` and `build_desktop/`) to your `.gitignore` file, since they can always be rebuilt and will change every time you build.
